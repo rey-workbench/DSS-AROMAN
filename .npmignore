@@ -1,0 +1,35 @@
+# Source files
+src/
+*.ts
+*.test.ts
+*.test.js
+
+# Build config
+tsconfig*.json
+rollup.config.js
+jest.config.js
+
+# Development files
+.gitignore
+.git/
+node_modules/
+
+# Examples (for development only)
+example.js
+example.mjs
+example.ts
+
+# Dist folder (old)
+dist/
+
+# Development tools
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing
+coverage/
+.nyc_output
