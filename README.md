@@ -1,19 +1,19 @@
-# DSS Aroman (TypeScript)
+# aroman-dss
 
-NPM package untuk Decision Support System menggunakan metode MEREC-AROMAN dalam Multi-Criteria Decision Making (MCDM) dan perangkingan.
+TypeScript/JavaScript library for Multi-Criteria Decision Making (MCDM) using the **AROMAN** (Alternative Ranking Order Method Accounting for Two-Step Normalization) method.
 
-## Instalasi
+## Installation
 
 ```bash
-npm install dss-aroman
+npm install aroman-dss
 ```
 
-## Penggunaan
+## Usage
 
-### Method 1: Function-based (Recommended)
+### Function-based (Recommended)
 
 ```typescript
-import { calculateRankAroman, calculateAroman } from "dss-aroman";
+import { calculateRankAroman, calculateAroman } from "aroman-dss";
 
 const matrix = [
   [8, 7, 6, 9],
@@ -25,11 +25,11 @@ const matrix = [
 const weights = [0.3, 0.25, 0.25, 0.2];
 const criteriaTypes = ["benefit", "benefit", "cost", "benefit"];
 
-// Untuk ranking saja (cara yang direkomendasikan)
+// Ranking only
 const ranking = calculateRankAroman(matrix, weights, criteriaTypes);
 console.log(ranking);
 
-// Dengan parameter beta dan lambda custom
+// Custom beta and lambda parameters
 const customRanking = calculateRankAroman(
   matrix,
   weights,
@@ -39,15 +39,15 @@ const customRanking = calculateRankAroman(
 );
 console.log(customRanking);
 
-// Untuk hasil lengkap semua tahap perhitungan
+// Full calculation details across all stages
 const fullResult = calculateAroman(matrix, weights, criteriaTypes);
 console.log(fullResult);
 ```
 
-### Method 2: Object Input (Compatibility)
+### Object Input (Compatibility)
 
 ```typescript
-import { rank, calculate, AromanInput } from "dss-aroman";
+import { rank, calculate, AromanInput } from "aroman-dss";
 
 const input: AromanInput = {
   matrix: [
@@ -59,35 +59,19 @@ const input: AromanInput = {
   weights: [0.3, 0.25, 0.25, 0.2],
   criteriaTypes: ["benefit", "benefit", "cost", "benefit"],
   options: {
-    beta: 0.5, // Weighting factor untuk aggregated normalization
-    lambda: 0.5, // Coefficient untuk ranking calculation
+    beta: 0.5, // Weighting factor for aggregated normalization
+    lambda: 0.5, // Coefficient for ranking calculation
   },
 };
 
-// Untuk ranking saja
 const ranking = rank(input);
-console.log(ranking);
-
-// Untuk hasil lengkap
 const fullResult = calculate(input);
-console.log(fullResult);
 ```
 
-## Parameter Beta dan Lambda
+## Parameters: Beta (`β`) and Lambda (`λ`)
 
-### Parameter Beta (β)
-
-- **Fungsi**: Mengontrol bobot relatif antara linear normalization dan vector normalization
-- **Range**: 0 - 1
-- **Default**: 0.5 (bobot seimbang)
-- **Formula**: `K_norm = (β*K_linear + (1-β)*K_vector) / 2`
-
-### Parameter Lambda (λ)
-
-- **Fungsi**: Mengontrol bobot antara cost criteria dan benefit criteria dalam ranking
-- **Range**: 0 - 1
-- **Default**: 0.5 (bobot seimbang)
-- **Formula**: `R_i = L_i^λ + P_i^(1-λ)`
+- **Beta (`β`)** (`0`–`1`, default `0.5`): Controls the relative weight between linear and vector normalization: `K_norm = (β * K_linear + (1 - β) * K_vector) / 2`.
+- **Lambda (`λ`)** (`0`–`1`, default `0.5`): Controls the weight between cost and benefit criteria in the final score: `R_i = L_i^λ + P_i^(1 - λ)`.
 
 ## API Reference
 
@@ -117,106 +101,43 @@ interface RankingResult {
 
 ### Static Methods
 
-#### `Aroman.CalculateRank(matrix, weights, criteriaTypes, beta?, lambda?): RankingResult[]`
+- `Aroman.CalculateRank(matrix, weights, criteriaTypes, beta?, lambda?): RankingResult[]` — Computes alternative rankings.
+- `Aroman.Calculate(matrix, weights, criteriaTypes, beta?, lambda?): AromanResult` — Computes full results including all intermediate stages.
 
-Method utama untuk menghitung ranking alternatif.
+### Compatibility Functions
 
-**Parameters:**
+- `rank(input: AromanInput): RankingResult[]`
+- `calculate(input: AromanInput): AromanResult`
 
-- `matrix: number[][]` - Matrix keputusan (m x n)
-- `weights: number[]` - Array bobot kriteria [0-1]
-- `criteriaTypes: CriteriaType[]` - Array tipe kriteria ('benefit' atau 'cost')
-- `beta?: number` - Weighting factor (default: 0.5)
-- `lambda?: number` - Coefficient (default: 0.5)
+## AROMAN Method Stages
 
-#### `Aroman.Calculate(matrix, weights, criteriaTypes, beta?, lambda?): AromanResult`
+1. **Linear Normalization**: `K_{ij} = (z_{ij} - min_i z_{ij}) / (max_i z_{ij} - min_i z_{ij})`
+2. **Vector Normalization**: `K_{ij}* = z_{ij} / √(∑_{i=1}^m z_{ij}²)`
+3. **Aggregated Normalization**: `K_{ij}^norm = (β * K_{ij} + (1 - β) * K_{ij}*) / 2`
+4. **Weighted Normalization**: `K̂_{ij} = w_j * K_{ij}^norm`
+5. **Cost-Benefit Calculation**: `L_i = ∑ K̂_{ij}^(min)` (cost), `P_i = ∑ K̂_{ij}^(max)` (benefit)
+6. **Ranking Calculation**: `R_i = L_i^λ + P_i^(1 - λ)`
 
-Method untuk menghitung hasil lengkap termasuk semua tahap perhitungan.
-
-### Functions (Compatibility)
-
-#### `rank(input: AromanInput): RankingResult[]`
-
-Mengembalikan ranking alternatif saja menggunakan input object.
-
-#### `calculate(input: AromanInput): AromanResult`
-
-Mengembalikan hasil lengkap menggunakan input object.
-
-## Metode AROMAN
-
-Package ini mengimplementasikan metode AROMAN (Alternative Ranking Order Method Accounting for two-step Normalization) yang terdiri dari 6 tahap:
-
-### Tahap 1: Linear Normalization
-
-Normalisasi linear menggunakan formula min-max:
-
-```
-K_{ij} = (z_{ij} - min_i z_{ij}) / (max_i z_{ij} - min_i z_{ij})
-```
-
-### Tahap 2: Vector Normalization
-
-Normalisasi vektor menggunakan formula:
-
-```
-K_{ij}* = z_{ij} / √(∑_{i=1}^m z_{ij}²)
-```
-
-### Tahap 3: Aggregated Normalization
-
-Gabungan kedua normalisasi dengan parameter β:
-
-```
-K_{ij}^norm = (β*K_{ij} + (1-β)*K_{ij}*) / 2
-```
-
-### Tahap 4: Weight Multiplication
-
-Kalikan dengan bobot kriteria:
-
-```
-K̂_{ij} = w_j * K_{ij}^norm
-```
-
-### Tahap 5: Cost-Benefit Calculation
-
-Pisahkan dan jumlahkan berdasarkan tipe kriteria:
-
-- Cost: `L_i = ∑ K̂_{ij}^(min)`
-- Benefit: `P_i = ∑ K̂_{ij}^(max)`
-
-### Tahap 6: Ranking Calculation
-
-Hitung nilai akhir dengan parameter λ:
-
-```
-R_i = L_i^λ + P_i^(1-λ)
-```
-
-## Contoh Output
+## Example Output
 
 ```typescript
-// Ranking result
 [
   { alternative: 3, Li: 0.1, Pi: 0.193, Ri: 0.756, rank: 1 },
   { alternative: 1, Li: 0.049, Pi: 0.22, Ri: 0.691, rank: 2 },
   { alternative: 4, Li: 0.024, Pi: 0.224, Ri: 0.627, rank: 3 },
   { alternative: 2, Li: 0.075, Pi: 0.121, Ri: 0.622, rank: 4 },
-];
+]
 ```
 
-## Build dan Test
+## Build & Test
 
 ```bash
 npm run build
 npm test
 ```
 
-## Referensi
-
-Metode ini didasarkan pada paper:
+## References
 
 - MEREC: Keshavarz-Ghorabaee et al. (2021)
 - AROMAN: Bošković et al. (2023)
-- MEREC-AROMAN: Kara et al. (2024) - Socio-Economic Planning Sciences
+- MEREC-AROMAN: Kara et al. (2024) — *Socio-Economic Planning Sciences*
