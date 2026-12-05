@@ -99,15 +99,12 @@ interface RankingResult {
 }
 ```
 
-### Static Methods
+### Functions
 
-- `Aroman.CalculateRank(matrix, weights, criteriaTypes, beta?, lambda?): RankingResult[]` — Computes alternative rankings.
-- `Aroman.Calculate(matrix, weights, criteriaTypes, beta?, lambda?): AromanResult` — Computes full results including all intermediate stages.
-
-### Compatibility Functions
-
-- `rank(input: AromanInput): RankingResult[]`
-- `calculate(input: AromanInput): AromanResult`
+- `calculateRankAroman(matrix, weights, criteriaTypes, beta?, lambda?): RankingResult[]` — Computes alternative rankings.
+- `calculateAroman(matrix, weights, criteriaTypes, beta?, lambda?): AromanResult` — Computes full results including all intermediate stages.
+- `rank(input: AromanInput): RankingResult[]` — Compatibility wrapper using object input.
+- `calculate(input: AromanInput): AromanResult` — Compatibility wrapper returning full results.
 
 ## AROMAN Method Stages
 

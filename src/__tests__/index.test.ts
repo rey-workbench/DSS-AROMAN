@@ -192,21 +192,21 @@ describe("DSS Aroman Index Exports", () => {
     test("should throw typed errors for invalid inputs", () => {
       expect(() => {
         calculateRankAroman([], testWeights, testCriteriaTypes);
-      }).toThrow("Matrix tidak boleh kosong");
+      }).toThrow("Matrix cannot be empty");
 
       expect(() => {
         calculateRankAroman(testMatrix, [], testCriteriaTypes);
-      }).toThrow("Weights tidak boleh kosong");
+      }).toThrow("Weights cannot be empty");
 
       expect(() => {
         calculateRankAroman(testMatrix, testWeights, []);
-      }).toThrow("Criteria types tidak boleh kosong");
+      }).toThrow("Criteria types cannot be empty");
     });
 
     test("should validate parameter ranges", () => {
       expect(() => {
         calculateRankAroman(testMatrix, testWeights, testCriteriaTypes, 1.5);
-      }).toThrow("Beta harus antara 0 dan 1");
+      }).toThrow("Beta must be between 0 and 1");
 
       expect(() => {
         calculateRankAroman(
@@ -216,7 +216,7 @@ describe("DSS Aroman Index Exports", () => {
           0.5,
           2.0
         );
-      }).toThrow("Lambda harus antara 0 dan 1");
+      }).toThrow("Lambda must be between 0 and 1");
     });
   });
 

@@ -1,6 +1,6 @@
 {
   "name": "aroman-dss",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Decision Support System using Aroman method for Multi-Criteria Decision Making and ranking",
   "type": "module",
   "main": "lib/index.cjs.js",

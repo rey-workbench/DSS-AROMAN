@@ -204,41 +204,41 @@ describe("AROMAN Core Functions", () => {
     test("should throw error for empty matrix", () => {
       expect(() => {
         calculateRankAroman([], testWeights, testCriteriaTypes);
-      }).toThrow("Matrix tidak boleh kosong");
+      }).toThrow("Matrix cannot be empty");
     });
 
     test("should throw error for empty weights", () => {
       expect(() => {
         calculateRankAroman(testMatrix, [], testCriteriaTypes);
-      }).toThrow("Weights tidak boleh kosong");
+      }).toThrow("Weights cannot be empty");
     });
 
     test("should throw error for empty criteria types", () => {
       expect(() => {
         calculateRankAroman(testMatrix, testWeights, []);
-      }).toThrow("Criteria types tidak boleh kosong");
+      }).toThrow("Criteria types cannot be empty");
     });
 
     test("should throw error for dimension mismatch", () => {
       expect(() => {
         calculateRankAroman(testMatrix, [0.5, 0.5], testCriteriaTypes);
-      }).toThrow(/Jumlah kolom matrix.*harus sama dengan jumlah weights/);
+      }).toThrow(/Matrix column count.*must match weights length/);
 
       expect(() => {
         calculateRankAroman(testMatrix, testWeights, ["benefit", "cost"]);
       }).toThrow(
-        /Jumlah kolom matrix.*harus sama dengan jumlah criteria types/
+        /Matrix column count.*must match criteria types length/
       );
     });
 
     test("should throw error for invalid beta values", () => {
       expect(() => {
         calculateRankAroman(testMatrix, testWeights, testCriteriaTypes, -0.1);
-      }).toThrow("Beta harus antara 0 dan 1");
+      }).toThrow("Beta must be between 0 and 1");
 
       expect(() => {
         calculateRankAroman(testMatrix, testWeights, testCriteriaTypes, 1.1);
-      }).toThrow("Beta harus antara 0 dan 1");
+      }).toThrow("Beta must be between 0 and 1");
     });
 
     test("should throw error for invalid lambda values", () => {
@@ -250,7 +250,7 @@ describe("AROMAN Core Functions", () => {
           0.5,
           -0.1
         );
-      }).toThrow("Lambda harus antara 0 dan 1");
+      }).toThrow("Lambda must be between 0 and 1");
 
       expect(() => {
         calculateRankAroman(
@@ -260,7 +260,7 @@ describe("AROMAN Core Functions", () => {
           0.5,
           1.1
         );
-      }).toThrow("Lambda harus antara 0 dan 1");
+      }).toThrow("Lambda must be between 0 and 1");
     });
 
     test("should throw error for inconsistent matrix rows", () => {
@@ -272,7 +272,7 @@ describe("AROMAN Core Functions", () => {
 
       expect(() => {
         calculateRankAroman(inconsistentMatrix, testWeights, testCriteriaTypes);
-      }).toThrow(/Baris.*harus memiliki.*kolom/);
+      }).toThrow(/Row.*must have.*columns/);
     });
   });
 

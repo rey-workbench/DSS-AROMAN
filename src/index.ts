@@ -4,7 +4,7 @@ export {
   calculateRankAroman,
   rank,
 } from "./aroman";
-export {
+export type {
   AromanInput,
   AromanOptions,
   AromanResult,
