@@ -4,7 +4,7 @@ const {
   calculateAroman,
   rank,
   calculate,
-} = require("../lib/index.js");
+} = require("../lib/index.cjs.js");
 
 describe("DSS Aroman Package", () => {
   const testMatrix = [
